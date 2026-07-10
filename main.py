@@ -6,10 +6,11 @@ def print_menu() -> None:
     print("\n========== TaskForge ==========")
     print("1. Add Task")
     print("2. Show Tasks")
-    print("3. Complete Task")
-    print("4. Delete Task")
-    print("5. Restore Task")
-    print("6. Archive Task")
+    print("3. Edit Task")
+    print("4. Complete Task")
+    print("5. Delete Task")
+    print("6. Restore Task")
+    print("7. Archive Task")
     print("0. Exit")
 
 
@@ -22,14 +23,14 @@ def choose_priority() -> Priority:
 
     choice = input("Select: ").strip()
 
-    mapping = {
+    priorities = {
         "1": Priority.LOW,
         "2": Priority.MEDIUM,
         "3": Priority.HIGH,
         "4": Priority.CRITICAL,
     }
 
-    return mapping.get(choice, Priority.MEDIUM)
+    return priorities.get(choice, Priority.MEDIUM)
 
 
 def main() -> None:
@@ -45,11 +46,7 @@ def main() -> None:
             description = input("Description: ").strip()
             priority = choose_priority()
 
-            task = service.create_task(
-                title=title,
-                description=description,
-                priority=priority,
-            )
+            task = service.create_task(title, description, priority)
 
             print(f"\nTask #{task.id} created.")
 
@@ -67,35 +64,46 @@ def main() -> None:
 
         elif choice == "3":
             task_id = int(input("Task ID: "))
+            title = input("New title: ").strip()
+            description = input("New description: ").strip()
+            priority = choose_priority()
 
-            if service.complete_task(task_id):
-                print("Task completed.")
+            if service.edit_task(task_id, title, description, priority):
+                print("\nTask updated.")
             else:
-                print("Task not found.")
+                print("\nTask not found.")
 
         elif choice == "4":
             task_id = int(input("Task ID: "))
 
-            if service.delete_task(task_id):
-                print("Task deleted.")
+            if service.complete_task(task_id):
+                print("\nTask completed.")
             else:
-                print("Task not found.")
+                print("\nTask not found.")
 
         elif choice == "5":
             task_id = int(input("Task ID: "))
 
-            if service.restore_task(task_id):
-                print("Task restored.")
+            if service.delete_task(task_id):
+                print("\nTask deleted.")
             else:
-                print("Task not found.")
+                print("\nTask not found.")
 
         elif choice == "6":
             task_id = int(input("Task ID: "))
 
-            if service.archive_task(task_id):
-                print("Task archived.")
+            if service.restore_task(task_id):
+                print("\nTask restored.")
             else:
-                print("Task not found.")
+                print("\nTask not found.")
+
+        elif choice == "7":
+            task_id = int(input("Task ID: "))
+
+            if service.archive_task(task_id):
+                print("\nTask archived.")
+            else:
+                print("\nTask not found.")
 
         elif choice == "0":
             print("\nGoodbye!")

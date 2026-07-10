@@ -1,2 +1,2 @@
-id,title,description,priority,status,created_at,updated_at,due_date,completed_at,is_deleted
-1,Learn Python,Practice every day,High,Pending,2026-07-10T23:29:23.376668,2026-07-10T23:29:23.376677,,,False
+id,title,description,priority,status,created_at,updated_at,due_date,completed_at,category,tags,is_deleted
+1,sample,none,Critical,Pending,2026-07-10T23:39:48.573354,2026-07-10T23:39:48.573374,,,General,,False
