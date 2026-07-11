@@ -21,6 +21,8 @@ def print_menu() -> None:
     print("13. Sort by Title")
     print("14. Sort by Priority")
     print("15. Sort by Due Date")
+    print("16. Dashboard")
+    print("17. Permanent Delete")
     print("0. Exit")
 
 
@@ -154,6 +156,21 @@ def main():
 
         elif choice == "15":
             show_tasks(service.sort_by_due_date())
+        
+        elif choice == "16":
+            dashboard = service.get_dashboard()
+
+            print()
+            for key, value in dashboard.items():
+                print(f"{key.capitalize()}: {value}")
+
+        elif choice == "17":
+            task_id = int(input("Task ID: "))
+
+            if service.permanent_delete_task(task_id):
+                print("\nTask permanently deleted.")
+            else:
+                print("\nTask not found.")
 
         elif choice == "0":
             print("\nGoodbye!")

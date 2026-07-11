@@ -187,3 +187,27 @@ class TaskService:
         task.archive()
         self.save()
         return True
+    
+    def permanent_delete_task(self, task_id: int) -> bool:
+        task = self.get_task(task_id)
+
+        if task is None:
+            return False
+
+        self.tasks.remove(task)
+        self.save()
+        return True
+
+    def get_dashboard(self) -> dict[str, int]:
+        return {
+            "total": len(self.tasks),
+            "active": len(self.get_active_tasks()),
+            "completed": len(self.get_completed_tasks()),
+            "deleted": len(self.get_deleted_tasks()),
+            "archived": len(
+                [task for task in self.tasks if task.status == Status.ARCHIVED]
+            ),
+            "pending": len(
+                [task for task in self.tasks if task.status == Status.PENDING]
+            ),
+        }
