@@ -1,2 +1,3 @@
 id,title,description,priority,status,created_at,updated_at,due_date,completed_at,category,tags,is_deleted
-1,sample,none,Critical,Pending,2026-07-10T23:39:48.573354,2026-07-10T23:39:48.573374,,,General,,False
+1,sample,none,Critical,Deleted,2026-07-10T23:39:48.573354,2026-07-10T23:46:18.812479,,2026-07-10T23:45:59.408830,General,,True
+2,Learn Docker,Docker Compose,High,Pending,2026-07-10T23:45:45.859995,2026-07-10T23:45:45.860000,2026-12-30T18:00:00,,DevOps,,False

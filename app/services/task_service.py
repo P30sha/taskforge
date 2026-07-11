@@ -39,6 +39,16 @@ class TaskService:
             if task.is_deleted
         ]
 
+    def search_tasks(self, keyword: str) -> list[Task]:
+        keyword = keyword.lower().strip()
+
+        return [
+            task
+            for task in self.get_active_tasks()
+            if keyword in task.title.lower()
+            or keyword in task.description.lower()
+        ]
+
     def get_task(self, task_id: int) -> Optional[Task]:
         for task in self.tasks:
             if task.id == task_id:
@@ -109,7 +119,6 @@ class TaskService:
 
         task.complete()
         self.save()
-
         return True
 
     def delete_task(self, task_id: int) -> bool:
@@ -120,7 +129,6 @@ class TaskService:
 
         task.delete()
         self.save()
-
         return True
 
     def restore_task(self, task_id: int) -> bool:
@@ -131,7 +139,6 @@ class TaskService:
 
         task.restore()
         self.save()
-
         return True
 
     def archive_task(self, task_id: int) -> bool:
@@ -142,5 +149,4 @@ class TaskService:
 
         task.archive()
         self.save()
-
         return True
