@@ -49,6 +49,45 @@ class TaskService:
             or keyword in task.description.lower()
         ]
 
+    def filter_by_status(self, status: Status) -> list[Task]:
+        return [
+            task
+            for task in self.get_active_tasks()
+            if task.status == status
+        ]
+
+    def filter_by_priority(self, priority: Priority) -> list[Task]:
+        return [
+            task
+            for task in self.get_active_tasks()
+            if task.priority == priority
+        ]
+
+    def sort_by_title(self) -> list[Task]:
+        return sorted(
+            self.get_active_tasks(),
+            key=lambda task: task.title.lower(),
+        )
+
+    def sort_by_priority(self) -> list[Task]:
+        order = {
+            Priority.CRITICAL: 0,
+            Priority.HIGH: 1,
+            Priority.MEDIUM: 2,
+            Priority.LOW: 3,
+        }
+
+        return sorted(
+            self.get_active_tasks(),
+            key=lambda task: order[task.priority],
+        )
+
+    def sort_by_due_date(self) -> list[Task]:
+        return sorted(
+            self.get_active_tasks(),
+            key=lambda task: task.due_date or datetime.max,
+        )
+
     def get_task(self, task_id: int) -> Optional[Task]:
         for task in self.tasks:
             if task.id == task_id:
@@ -63,7 +102,6 @@ class TaskService:
         category: str = "General",
         due_date: Optional[datetime] = None,
     ) -> Task:
-
         task = Task(
             id=self._next_id(),
             title=title,
@@ -87,7 +125,6 @@ class TaskService:
         category: Optional[str] = None,
         due_date: Optional[datetime] = None,
     ) -> bool:
-
         task = self.get_task(task_id)
 
         if task is None:

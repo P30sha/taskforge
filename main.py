@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from app.enums import Priority
+from app.enums import Priority, Status
 from app.services import TaskService
 
 
@@ -16,6 +16,11 @@ def print_menu() -> None:
     print("8. Show Completed Tasks")
     print("9. Show Deleted Tasks")
     print("10. Search Tasks")
+    print("11. Filter by Status")
+    print("12. Filter by Priority")
+    print("13. Sort by Title")
+    print("14. Sort by Priority")
+    print("15. Sort by Due Date")
     print("0. Exit")
 
 
@@ -26,8 +31,6 @@ def choose_priority() -> Priority:
     print("3. High")
     print("4. Critical")
 
-    choice = input("Select: ").strip()
-
     mapping = {
         "1": Priority.LOW,
         "2": Priority.MEDIUM,
@@ -35,7 +38,24 @@ def choose_priority() -> Priority:
         "4": Priority.CRITICAL,
     }
 
-    return mapping.get(choice, Priority.MEDIUM)
+    return mapping.get(input("Select: ").strip(), Priority.MEDIUM)
+
+
+def choose_status() -> Status:
+    print("\nStatus")
+    print("1. Pending")
+    print("2. Completed")
+    print("3. Archived")
+    print("4. Deleted")
+
+    mapping = {
+        "1": Status.PENDING,
+        "2": Status.COMPLETED,
+        "3": Status.ARCHIVED,
+        "4": Status.DELETED,
+    }
+
+    return mapping.get(input("Select: ").strip(), Status.PENDING)
 
 
 def read_due_date():
@@ -62,7 +82,7 @@ def show_tasks(tasks):
         print(task)
 
 
-def main() -> None:
+def main():
     service = TaskService()
 
     while True:
@@ -71,18 +91,12 @@ def main() -> None:
         choice = input("\nChoice: ").strip()
 
         if choice == "1":
-            title = input("Title: ").strip()
-            description = input("Description: ").strip()
-            category = input("Category: ").strip() or "General"
-            priority = choose_priority()
-            due_date = read_due_date()
-
             task = service.create_task(
-                title=title,
-                description=description,
-                priority=priority,
-                category=category,
-                due_date=due_date,
+                title=input("Title: ").strip(),
+                description=input("Description: ").strip(),
+                priority=choose_priority(),
+                category=input("Category: ").strip() or "General",
+                due_date=read_due_date(),
             )
 
             print(f"\nTask #{task.id} created.")
@@ -93,55 +107,29 @@ def main() -> None:
         elif choice == "3":
             task_id = int(input("Task ID: "))
 
-            title = input("New Title: ").strip()
-            description = input("New Description: ").strip()
-            category = input("New Category: ").strip()
-            priority = choose_priority()
-            due_date = read_due_date()
-
             if service.edit_task(
-                task_id=task_id,
-                title=title,
-                description=description,
-                priority=priority,
-                category=category,
-                due_date=due_date,
+                task_id,
+                input("New Title: ").strip(),
+                input("New Description: ").strip(),
+                choose_priority(),
+                input("New Category: ").strip(),
+                read_due_date(),
             ):
                 print("\nTask updated.")
             else:
                 print("\nTask not found.")
 
         elif choice == "4":
-            task_id = int(input("Task ID: "))
-
-            if service.complete_task(task_id):
-                print("\nTask completed.")
-            else:
-                print("\nTask not found.")
+            service.complete_task(int(input("Task ID: ")))
 
         elif choice == "5":
-            task_id = int(input("Task ID: "))
-
-            if service.delete_task(task_id):
-                print("\nTask deleted.")
-            else:
-                print("\nTask not found.")
+            service.delete_task(int(input("Task ID: ")))
 
         elif choice == "6":
-            task_id = int(input("Task ID: "))
-
-            if service.restore_task(task_id):
-                print("\nTask restored.")
-            else:
-                print("\nTask not found.")
+            service.restore_task(int(input("Task ID: ")))
 
         elif choice == "7":
-            task_id = int(input("Task ID: "))
-
-            if service.archive_task(task_id):
-                print("\nTask archived.")
-            else:
-                print("\nTask not found.")
+            service.archive_task(int(input("Task ID: ")))
 
         elif choice == "8":
             show_tasks(service.get_completed_tasks())
@@ -150,8 +138,22 @@ def main() -> None:
             show_tasks(service.get_deleted_tasks())
 
         elif choice == "10":
-            keyword = input("Search: ").strip()
-            show_tasks(service.search_tasks(keyword))
+            show_tasks(service.search_tasks(input("Search: ")))
+
+        elif choice == "11":
+            show_tasks(service.filter_by_status(choose_status()))
+
+        elif choice == "12":
+            show_tasks(service.filter_by_priority(choose_priority()))
+
+        elif choice == "13":
+            show_tasks(service.sort_by_title())
+
+        elif choice == "14":
+            show_tasks(service.sort_by_priority())
+
+        elif choice == "15":
+            show_tasks(service.sort_by_due_date())
 
         elif choice == "0":
             print("\nGoodbye!")
